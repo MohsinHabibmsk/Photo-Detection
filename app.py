@@ -39,14 +39,13 @@ def predict_image(img):
     
     return result
 
-# 8. Build the Gradio Interface
+## Build the Gradio Interface (without local example image dependencies)
 interface = gr.Interface(
     fn=predict_image,
     inputs=gr.Image(type="numpy", label="Upload an Image"),
     outputs=gr.Label(num_top_classes=3, label="Predictions"),
     title="🤖 AI Photo Detector",
-    description="Upload a photo (Cat, Dog, Car, Bottle, etc.) to see what the MobileNetV2 deep learning model detects!",
-    examples=["example_dog.jpg", "example_car.jpg"] # Optional: Add example images to your folder if desired
+    description="Upload a photo (Cat, Dog, Car, Bottle, etc.) to see what the MobileNetV2 deep learning model detects!"
 )
 
 # 9. Launch the application
